@@ -1,0 +1,48 @@
+{
+  "version": "1.0.1-map.9",
+  "sha256": "db87652cc7ba1bcaab87adf8ecfa572ba5a502cf35685b1ad19de037bbab5948",
+  "url": "/BigHouse/bighouse-1.0.1-map.9.pyz",
+  "size": 119953,
+  "files": {
+    "__main__.py": {
+      "size": 14029,
+      "sha256": "53e0d6e62c6ebde5306d53abe0c15027d36afdb2b692519d03c9a6a6f8ed5359",
+      "url": "/BigHouse/app/source/__main__.py"
+    },
+    "frontdoor_client.py": {
+      "size": 12402,
+      "sha256": "11bf86a1c0a322bfd76a7954bae3900528449cea51a88a5c9a1013375468b228",
+      "url": "/BigHouse/app/source/frontdoor_client.py"
+    },
+    "headless_dog.cjs": {
+      "size": 3702,
+      "sha256": "a9061252ef6416d1c4af9776c5e1c01ea0316e9d855cb4b5f521c5452f789f50",
+      "url": "/BigHouse/app/source/headless_dog.cjs"
+    },
+    "dog-brain.js": {
+      "size": 54929,
+      "sha256": "38af9e51e2af5fc24bc37ace1b5269159dec633473688d7f97a2a3f002e3fa14",
+      "url": "/BigHouse/app/source/dog-brain.js"
+    },
+    "spots.json": {
+      "size": 490,
+      "sha256": "d4905e1b8a1dc38c6d742546ff19887cffe3b2e2a85ddc1f1cf63fd7d54dc2eb",
+      "url": "/BigHouse/app/source/spots.json"
+    },
+    "tools.json": {
+      "size": 22941,
+      "sha256": "6f70549493d084b2472916a2cd61fc83c8bb1839b9abd9d7cdfb1be238e33f6a",
+      "url": "/BigHouse/app/source/tools.json"
+    },
+    "version": {
+      "size": 11,
+      "sha256": "cbf3114a39cac52a370402e20d65dabccc549b16695a46b418ffbf100bd8a874",
+      "url": "/BigHouse/app/source/version"
+    },
+    "world.html": {
+      "size": 10629,
+      "sha256": "589a3e12b7c0b9e1278d386101539e4ae6b4d3c453bffeac75cc68895599894e",
+      "url": "/BigHouse/app/source/world.html"
+    }
+  }
+}

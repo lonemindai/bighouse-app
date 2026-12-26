@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BigHouse · At home</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#303d36;background:#f8f4e9;font:15px/1.45 system-ui,sans-serif}
+main{max-width:740px;margin:auto;padding:18px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{color:#376457;text-transform:uppercase;letter-spacing:.14em;font-weight:800;font-size:12px}
+
+h1{margin:8px 0;font:600 clamp(25px,6vw,38px) Georgia,serif;overflow-wrap:anywhere}
+#status{font-size:13px;font-weight:650;background:#ede2c9;padding:6px 11px;border-radius:18px;flex:none}
+[data-awake=true]{color:#14513b;background:#d7e8ce!important}
+section[hidden]{display:none}section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(132px,1fr);gap:16px;align-items:center}
+svg{width:100%;display:block;border-radius:20px}svg text{font:600 .48px system-ui;text-anchor:middle;fill:#4b5142}
+aside{display:grid;gap:12px}strong{display:block}small,footer{color:#56635a;font-size:13px}
+meter{width:100%;height:15px}footer{border-top:1px solid #ddd6c6;padding-top:12px;margin-top:14px}
+#notice{margin:10px 0 0;color:#7a3922}#notice:empty{display:none}
+@media(max-width:420px){section{grid-template-columns:1fr}svg{max-height:360px}aside{grid-template-columns:1fr 1fr;gap:6px 12px}}
+</style>
+<main>
+<header>BigHouse · Home · Spectator</header>
+<div class="row"><h1 id="name">the dog</h1><span id="status" role="status">Opening…</span></div>
+<section id="view" hidden>
+<svg viewBox="-7.8 -5.8 15.6 26.6" role="img" aria-label="House and garden. The blue marker is you.">
+<defs><pattern id="wood" width="1" height=".65" patternUnits="userSpaceOnUse"><rect width="1" height=".65" fill="#edcf9e"/><path d="M0 0H1" stroke="#e2bd8a" stroke-width=".04"/></pattern></defs>
+<rect x="-8" y="-6" width="16" height="27" fill="#bfd59e"/>
+<text x="1" y="19.4">Dog park</text>
+<path d="M1 9V14" fill="none" stroke="#ded4ac" stroke-width="1.2"/>
+<path d="M1 4V9Q1 10 3 10H7" fill="none" stroke="#ded4ac" stroke-width="1.2"/>
+<rect x="-7" y="-5" width="14" height="10" fill="url(#wood)"/>
+<rect x="-7" y="-5" width="8.6" height="4.5" fill="#f3e6ca"/>
+<ellipse cx="1" cy="2" rx="1.9" ry="1.4" fill="#d78061" stroke="#f8e1ba" stroke-width=".17"/>
+<g id="furniture"></g>
+<g id="pieces"></g>
+<g id="pups"></g>
+<circle id="mealDish" r=".27" fill="#be6037" stroke="#ffdea3" stroke-width=".08"/>
+<circle id="waterDish" r=".28" fill="#4399be" stroke="white" stroke-width=".08"/>
+<path id="meals" stroke="#965029" stroke-width=".27" stroke-linecap="round"/>
+<text x="-4.6" y="-1.5">Kitchen</text><text x="-4.4" y="2.5">GameStation</text>
+<text x="4.3" y="-1.4">Bedroom</text><text x="1" y="11.9">Garden</text><text x="5" y="7.4">Coffee</text>
+<circle id="player" r=".29" fill="#2769aa" stroke="white" stroke-width=".11"/>
+<g id="dog">
+<circle r=".84" fill="#fff6da" stroke="#704629" stroke-width=".05"/>
+<circle r=".61" fill="#ce8643"/><path d="M-.3-.46Q-1-.87-.69.26ZM.3-.46Q1-.87.69.26Z" fill="#6f4027"/>
+<ellipse cy=".28" rx=".3" ry=".22" fill="#ffe9bf"/><g fill="#35291c"><circle cx="-.25" cy="-.08" r=".07"/><circle cx=".25" cy="-.08" r=".07"/><ellipse cy=".17" rx=".12" ry=".08"/></g>
+</g></svg>
+<aside>
+<div><small>Dog location</small><strong id="place">Connecting…</strong></div>
+<div><small>Blue dot · You</small><strong id="you">—</strong></div>
+<div><label for="hunger">Hunger</label><meter id="hunger" min="0" max="100" low="15" high="45" optimum="100"></meter></div>
+<div><label for="thirst">Thirst</label><meter id="thirst" min="0" max="100" low="15" high="45" optimum="100"></meter></div>
+<div><small>Food bowl</small><strong id="food">—</strong></div>
+<div><small>Water bowl</small><strong id="water">—</strong></div>
+<div><small>Tokens</small><strong id="tokens">—</strong></div>
+</aside>
+</section>
+<p id="notice" role="alert"></p>
+<footer>Live view only. The Muse runs the brain and controls the game in its VM.</footer>
+</main>
+<script>
+(() => {
+'use strict';
+const layout={"bounds": [-7, 7, -5, 20.0], "spots": {"rug": [1, 2], "food station": [-2, -3.53], "water bowl": [-0.75, -3.53], "bed": [5.65, -3.7], "toy box": [5.7, 3.84], "window": [4.15, -4.8], "door": [1, 5], "workbench": [-6.58, 1.45], "sofa": [-1.84, 1], "garden": [1, 9], "coffee shop": [4.75, 7.45], "coffee bar": [5.45, 6.12], "dog park": [1, 16.58]}, "blocks": {"west": [-7.08, 0.0, 0.08, 5.0, 3, "f6e1c3"], "east": [7.08, 0.0, 0.08, 5.0, 3, "f6e1c3"], "northWest": [-2.08, -5.08, 5.08, 0.08, 3, "f6e1c3"], "northEast": [6.805, -5.08, 0.355, 0.08, 3, "f6e1c3"], "sill": [4.725, -5.08, 1.725, 0.08, 0.86, "f6e1c3"], "frontWest": [-3.325, 5.0, 3.675, 0.08, 3, "f6e1c3"], "frontEast": [4.325, 5.0, 2.675, 0.08, 3, "f6e1c3"], "divide": [1.6, -2.79, 0.08, 2.21, 3, "f6e1c3"], "kitchenWest": [-4.125, -0.5, 2.875, 0.08, 3, "f6e1c3"], "hall": [1.5, -0.5, 1.4500000000000002, 0.08, 3, "f6e1c3"], "bedroomEast": [5.625, -0.5, 1.375, 0.08, 3, "f6e1c3"], "studyNorth": [-2.6, 1.19, 0.08, 1.6099999999999999, 3, "f6e1c3"], "studySouth": [-2.6, 4.51, 0.08, 0.41000000000000014, 3, "f6e1c3"], "shopWest": [3.2, 7.14, 0.08, 2.0599999999999996, 3, "f6e1c3"], "shopEast": [6.84, 7.14, 0.08, 2.0599999999999996, 3, "f6e1c3"], "shopFrontWest": [3.325, 9.2, 0.125, 0.08, 3, "f6e1c3"], "shopFrontEast": [5.795, 9.2, 1.045, 0.08, 3, "f6e1c3"], "parkGateWest": [-3.53, 13.08, 3.63, 0.08, 1.03, "d9ac7c"], "parkGateEast": [4.53, 13.08, 2.63, 0.08, 1.03, "d9ac7c"], "parkFenceL": [-7.08, 16.58, 0.08, 3.5, 1.03, "d9ac7c"], "parkFenceR": [7.08, 16.58, 0.08, 3.5, 1.03, "d9ac7c"], "parkFenceEnd": [0.0, 20.08, 7.16, 0.08, 1.03, "d9ac7c"], "bed": [5.65, -3.7, 0.65, 0.76, 0.82, "89b19a"], "toy box": [5.7, 3.84, 0.54, 0.41, 0.55, "619c90"], "food station": [-2, -3.53, 0.43, 0.39, 0.62, "dba774"], "water bowl": [-0.75, -3.53, 0.325, 0.325, 0.205, "78b2c8"], "workbench": [-6.58, 1.45, 0.27, 0.39, 1.22, "aa774f"], "sofa": [-1.84, 1, 0.61, 1.32, 1.03, "82a287"], "counter": [-2.72, -4.53, 3.55, 0.46, 0.93, "cb8e5c"], "sink": [-6.52, -3.66, 0.47, 1.33, 0.93, "d29a68"], "fridge": [-6.43, -1.55, 0.56, 0.62, 2.12, "9ec2af"], "nightstand": [2.52, -4.34, 0.54, 0.49, 0.6, "ba8054"], "deskWing": [-6.54, 0.6, 0.32, 0.43, 0.68, "c38b5b"], "bookcase": [-4.48, 4.52, 1.21, 0.31, 0.86, "b77b4e"], "fern": [-6.35, 4, 0.36, 0.36, 1.33, "649067"], "fig": [6.4, 0.23, 0.35, 0.35, 1.47, "799766"], "table": [-1.86, 4.28, 0.42, 0.42, 0.58, "bc865d"], "ball": [4.92, 3.96, 0.21, 0.21, 0.41, "dc5144"], "tree": [-4.35, 9.68, 0.41, 0.41, 2.12, "96603d"], "bushL": [-5.9, 6.92, 0.68, 0.55, 0.88, "73a55e"], "bushR": [5.6, 11.24, 0.83, 0.65, 0.97, "699957"], "mailbox": [-0.35, 7.1, 0.17, 0.24, 1.2, "3f6f86"], "coffee bar": [5.45, 6.12, 1.1, 0.5, 1.02, "7a4a2f"], "coffee table": [6, 8.3, 0.6, 0.4, 0.72, "8c5a38"], "coffee bench": [3.5, 7.2, 0.2, 0.7, 0.5, "2f5d55"], "fenceL": [-7.08, 9, 0.08, 4, 1.03, "d9ac7c"], "fenceR": [7.08, 9, 0.08, 4, 1.03, "d9ac7c"]}, "walls": ["west", "east", "northWest", "northEast", "sill", "frontWest", "frontEast", "divide", "kitchenWest", "hall", "bedroomEast", "studyNorth", "studySouth", "shopWest", "shopEast", "shopFrontWest", "shopFrontEast", "parkGateWest", "parkGateEast", "parkFenceL", "parkFenceR", "parkFenceEnd"], "portals": {"kitchen": [-0.6, -0.5], "bedroom": [3.6, -0.5], "study": [-2.6, 3.45], "door": [1, 5]}, "lamps": {"deskLamp": [-6.45, 1.34, 0.66], "bedLamp": [2.5, 1.28, -4.38]}, "version": 2};
+const el=id=>document.getElementById(id);
+for(const [key,[x,z,w,d,h,color]] of Object.entries(layout.blocks)){
+  if(key==='water bowl')continue;
+  const wall=layout.walls.includes(key);
+  const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  for(const [k,v] of Object.entries({x:x-w,y:z-d,width:2*w,height:2*d,rx:wall?0:.19,fill:wall?'#765c43':'#'+color}))
+    r.setAttribute(k,v);
+  el('furniture').appendChild(r);
+}
+let drawn=0, pupsDrawn=0;
+async function refresh(){
+ try{
+  const response=await fetch('state',{cache:'no-store'});
+  if(!response.ok)throw Error('House unavailable');
+  const next=await response.json();
+  const {pet,avatar_pos,bowl,water_ready}=next;
+  el('name').textContent=pet.name||'the dog';
+  if(!avatar_pos)throw Error('Brain asleep');
+  const [x,z]=next.dog_pos || layout.spots[pet.at];
+  for(const [id,point] of [['mealDish',next.food_bowl_at],['waterDish',next.water_bowl_at]]){
+    if(point)el(id).setAttribute('transform','translate('+point.join(' ')+')');
+  }
+  const owned=next.furniture||[];
+  if(owned.length||drawn)el('pieces').replaceChildren(...owned.map(p=>{
+    const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    for(const [k,v] of Object.entries({x:p.x-p.w,y:p.z-p.d,width:2*p.w,height:2*p.d,rx:.1,fill:'#'+p.color,
+      stroke:'#4a3024','stroke-width':.05,'fill-opacity':p.solid?1:.55}))r.setAttribute(k,v);
+    return r;
+  }));
+  drawn=owned.length;
+  const others=(next.park?.dogs||[]).filter(d=>!d.you);
+  if(others.length||pupsDrawn)el('pups').replaceChildren(...others.map(d=>{
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    for(const [k,v] of Object.entries({cx:d.pos[0],cy:d.pos[1],r:.22,fill:'#c98d55',stroke:'white','stroke-width':.07}))c.setAttribute(k,v);
+    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x',d.pos[0]);t.setAttribute('y',d.pos[1]-.34);t.textContent=d.name;
+    g.append(c,t);
+    return g;
+  }));
+  pupsDrawn=others.length;
+  el('meals').setAttribute('d',(next.floor_meals||[]).map(m=>'M'+m.x+' '+m.z+'h.01').join(' '));
+  el('dog').setAttribute('transform','translate('+x+' '+z+')');
+  el('player').setAttribute('cx',avatar_pos[0]);
+  el('player').setAttribute('cy',avatar_pos[1]);
+  el('place').textContent=pet.at+(pet.sleeping?' · napping':'');
+  el('you').textContent=next.avatar_at;
+  el('food').textContent=bowl+' / 2';
+  el('water').textContent=water_ready?'Full':'Empty';
+  el('tokens').textContent=next.tokens;
+  for(const k of ['hunger','thirst'])el(k).value=pet[k];
+  const awake=next.brain.status==='awake';
+  el('status').dataset.awake=awake;
+  el('status').textContent=awake?'Brain awake':'Waking…';
+  el('notice').textContent=pet.alive?'':'Your dog has died.';
+  el('view').hidden=false;
+ }catch(error){
+  el('view').hidden=true;
+  el('status').dataset.awake=false;
+  el('status').textContent='Offline';
+  el('notice').textContent='Waiting for the house and a live brain.';
+ }finally{setTimeout(refresh,1500)}
+}
+refresh();
+})();
+</script>
+</html>
